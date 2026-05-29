@@ -6,6 +6,7 @@ import { Task } from '../MyClasses/task';
   providedIn: 'root',
 })
 export class TaskService {
+  [x: string]: any;
 
   private tasksSubject = new BehaviorSubject<Task[]>([])
 

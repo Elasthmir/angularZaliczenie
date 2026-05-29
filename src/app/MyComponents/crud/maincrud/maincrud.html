@@ -10,41 +10,121 @@
 
     <hr />
 
-    <table class="table table-striped">
-      <thead>
-        <tr>
-          <th>Id</th>
-          <th>Title</th>
-          <th>Country</th>
-          <th>City</th>
-          <th>Cost</th>
-          <th>Date</th>
-          <th>Hour</th>
-        </tr>
-      </thead>
-      <tbody>
-        @for (task of tasks$ | async; track task.id) {
+    @if (tasks$ | async; as tasks) {
+      <table class="table table-striped">
+        <thead>
           <tr>
-            <td>{{ task.id }}</td>
-            <td>{{ task.title }}</td>
-            <td>{{ task.country }}</td>
-            <td>{{ task.city }}</td>
-            <td>{{ task.cost }}</td>
-            <td>{{ task.date }}</td>
-            <td>{{ task.hour }}</td>
-
-            <td>
-              <button (click)="delete(task.id!)" type="button" class="btn btn-danger m-2">
-                Delete
-              </button>
-
-              <button (click)="update(task)" type="button" class="btn btn-success m-2">
-                Update
-              </button>
-            </td>
+            <th>Id</th>
+            <th>Title</th>
+            <th>Country</th>
+            <th>City</th>
+            <th>Cost</th>
+            <th>Date</th>
+            <th>Hour</th>
+            <th>Start</th>
+            <th>End</th>
+            <th>Day</th>
+            <th>Actions</th>
           </tr>
-        }
-      </tbody>
-    </table>
+        </thead>
+
+        <tbody>
+          @for (task of tasks; track task.id) {
+            <tr>
+              <td>{{ task.id }}</td>
+              <td>{{ task.title }}</td>
+              <td>{{ task.country }}</td>
+              <td>{{ task.city }}</td>
+              <td>{{ task.cost }}</td>
+              <td>{{ task.date }}</td>
+              <td>{{ task.hour }}</td>
+              <td>{{ task.start }}</td>
+              <td>{{ task.end }}</td>
+              <td>{{ task.day }}</td>
+
+              <td>
+                <button
+                  (click)="delete(task.id!)"
+                  type="button"
+                  class="btn btn-danger m-2"
+                >
+                  Delete
+                </button>
+
+                <button
+                  (click)="update(task)"
+                  type="button"
+                  class="btn btn-success m-2"
+                >
+                  Update
+                </button>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+
+      <hr />
+
+      <div class="flex h-[720px] border mt-4 bg-white">
+
+        <div class="w-20 bg-gray-100 relative border-r">
+          <div class="h-8 border-b"></div>
+
+          <div class="relative h-[688px]">
+            <div class="absolute inset-0 flex flex-col justify-between">
+              @for (hour of hours; track hour) {
+                <div class="text-sm pl-2">
+                  {{ hour }}
+                </div>
+              }
+            </div>
+          </div>
+        </div>
+
+        <div class="flex flex-1">
+          @for (day of days; track day; let dayIndex = $index) {
+            <div
+              class="relative flex-1 border-l"
+              [class.bg-gray-100]="dayIndex % 2 === 1"
+            >
+              <div class="h-8 pl-2 border-b text-sm font-medium">
+                {{ day }}
+              </div>
+
+              <div class="relative h-[688px]">
+
+                <div class="absolute inset-0 flex flex-col justify-between pointer-events-none">
+                  @for (hour of hours; track hour) {
+                    <div class="border-t border-gray-300 h-0"></div>
+                  }
+                </div>
+
+                @for (task of getTasksForDay(tasks, dayIndex); track task.id) {
+                  <div
+                    class="absolute left-1 right-1 bg-red-500 text-white border border-red-700 rounded px-2 py-1 text-xs overflow-hidden z-10 cursor-pointer"
+                    [ngStyle]="getTaskStyle(task)"
+                    (click)="update(task)"
+                  >
+                    <div class="font-semibold">
+                      {{ task.title }}
+                    </div>
+
+                    <div>
+                      {{ task.start }} - {{ task.end }}
+                    </div>
+
+                    <div>
+                      {{ task.city }}
+                    </div>
+                  </div>
+                }
+
+              </div>
+            </div>
+          }
+        </div>
+      </div>
+    }
   </div>
 </div>
