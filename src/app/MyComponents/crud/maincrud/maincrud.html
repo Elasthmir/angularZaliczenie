@@ -1,0 +1,50 @@
+<div class="card border-secondary m-3">
+  <div class="card-body">
+    <h4 class="card-title">Supabase CRUD</h4>
+
+    <app-task-form
+      [task]="selectedTask"
+      (saved)="onSaved()"
+      (cancel)="selectedTask = null"
+    ></app-task-form>
+
+    <hr />
+
+    <table class="table table-striped">
+      <thead>
+        <tr>
+          <th>Id</th>
+          <th>Title</th>
+          <th>Country</th>
+          <th>City</th>
+          <th>Cost</th>
+          <th>Date</th>
+          <th>Hour</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (task of tasks$ | async; track task.id) {
+          <tr>
+            <td>{{ task.id }}</td>
+            <td>{{ task.title }}</td>
+            <td>{{ task.country }}</td>
+            <td>{{ task.city }}</td>
+            <td>{{ task.cost }}</td>
+            <td>{{ task.date }}</td>
+            <td>{{ task.hour }}</td>
+
+            <td>
+              <button (click)="delete(task.id!)" type="button" class="btn btn-danger m-2">
+                Delete
+              </button>
+
+              <button (click)="update(task)" type="button" class="btn btn-success m-2">
+                Update
+              </button>
+            </td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+</div>

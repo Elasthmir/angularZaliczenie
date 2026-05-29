@@ -1,0 +1,39 @@
+<form [formGroup]="form" (ngSubmit)="submit()">
+  <h4>{{ editingId ? 'Update Task' : 'New Task' }}</h4>
+
+  <input class="form-control m-2" placeholder="title" formControlName="title" />
+
+  <div>
+    <label>country</label>
+    <input class="form-control m-2" formControlName="country" />
+  </div>
+
+  <div>
+    <label>city</label>
+    <input class="form-control m-2" formControlName="city" />
+  </div>
+
+
+  <div>
+    <label>cost</label>
+    <input class="form-control m-2" formControlName="cost" />
+  </div>
+
+  <div>
+    <label>date</label>
+    <input class="form-control m-2" formControlName="date" />
+  </div>
+
+  <div>
+    <label>hour</label>
+    <input class="form-control m-2" formControlName="hour" />
+  </div>
+
+  <button type="submit" class="btn btn-primary m-2">
+    {{ editingId ? 'Update' : 'Add' }}
+  </button>
+
+  @if (editingId) {
+    <button type="button" class="btn btn-primary m-2" (click)="reset()">Cancel</button>
+  }
+</form>
