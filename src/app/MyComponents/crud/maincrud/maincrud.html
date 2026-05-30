@@ -1,130 +1,240 @@
-<div class="card border-secondary m-3">
-  <div class="card-body">
-    <h4 class="card-title">Supabase CRUD</h4>
+<div class="min-h-screen bg-slate-100 px-4 py-8">
+  <div class="mx-auto max-w-7xl space-y-6">
 
-    <app-task-form
-      [task]="selectedTask"
-      (saved)="onSaved()"
-      (cancel)="selectedTask = null"
-    ></app-task-form>
+    <section class="overflow-hidden rounded-2xl bg-white shadow-lg ring-1 ring-slate-200">
+      <div class="bg-slate-900 px-6 py-5 text-white">
+        <p class="text-sm font-medium uppercase tracking-widest text-slate-300">
+          Angular 2026
+        </p>
 
-    <hr />
+        <h1 class="mt-1 text-3xl font-bold">
+          Trip Planner CRUD
+        </h1>
+
+        <p class="mt-2 text-sm text-slate-300">
+          Add trip, table data, weather and week calendar.
+        </p>
+      </div>
+
+      <div class="p-6">
+        <app-task-form
+          [task]="selectedTask"
+          (saved)="onSaved()"
+          (cancel)="selectedTask = null"
+        ></app-task-form>
+      </div>
+    </section>
 
     @if (tasks$ | async; as tasks) {
-      <table class="table table-striped">
-        <thead>
-          <tr>
-            <th>Id</th>
-            <th>Title</th>
-            <th>Country</th>
-            <th>City</th>
-            <th>Cost</th>
-            <th>Date</th>
-            <th>Hour</th>
-            <th>Start</th>
-            <th>End</th>
-            <th>Day</th>
-            <th>Actions</th>
-          </tr>
-        </thead>
 
-        <tbody>
-          @for (task of tasks; track task.id) {
-            <tr>
-              <td>{{ task.id }}</td>
-              <td>{{ task.title }}</td>
-              <td>{{ task.country }}</td>
-              <td>{{ task.city }}</td>
-              <td>{{ task.cost }}</td>
-              <td>{{ task.date }}</td>
-              <td>{{ task.hour }}</td>
-              <td>{{ task.start }}</td>
-              <td>{{ task.end }}</td>
-              <td>{{ task.day }}</td>
+      <section class="overflow-hidden rounded-2xl bg-white shadow-lg ring-1 ring-slate-200">
+        <div class="flex items-center justify-between border-b border-slate-200 px-6 py-4">
+          <div>
+            <h2 class="text-xl font-bold text-slate-900">
+              Trips table
+            </h2>
 
-              <td>
-                <button
-                  (click)="delete(task.id!)"
-                  type="button"
-                  class="btn btn-danger m-2"
-                >
-                  Delete
-                </button>
+            <p class="text-sm text-slate-500">
+              Supabase database.
+            </p>
+          </div>
 
-                <button
-                  (click)="update(task)"
-                  type="button"
-                  class="btn btn-success m-2"
-                >
-                  Update
-                </button>
-              </td>
-            </tr>
-          }
-        </tbody>
-      </table>
-
-      <hr />
-
-      <div class="flex h-[720px] border mt-4 bg-white">
-
-        <div class="w-20 bg-gray-100 relative border-r">
-          <div class="h-8 border-b"></div>
-
-          <div class="relative h-[688px]">
-            <div class="absolute inset-0 flex flex-col justify-between">
-              @for (hour of hours; track hour) {
-                <div class="text-sm pl-2">
-                  {{ hour }}
-                </div>
-              }
-            </div>
+          <div class="rounded-full bg-slate-100 px-4 py-2 text-sm font-semibold text-slate-700">
+            {{ tasks.length }} records
           </div>
         </div>
 
-        <div class="flex flex-1">
-          @for (day of days; track day; let dayIndex = $index) {
-            <div
-              class="relative flex-1 border-l"
-              [class.bg-gray-100]="dayIndex % 2 === 1"
-            >
-              <div class="h-8 pl-2 border-b text-sm font-medium">
-                {{ day }}
+        <div class="overflow-x-auto">
+          <table class="min-w-full text-left text-sm">
+            <thead class="bg-slate-50 text-xs uppercase tracking-wider text-slate-500">
+              <tr>
+                <th class="px-4 py-3">Title</th>
+                <th class="px-4 py-3">Country</th>
+                <th class="px-4 py-3">City</th>
+                <th class="px-4 py-3">Cost</th>
+                <th class="px-4 py-3">Date</th>
+                <th class="px-4 py-3">Hour</th>
+                <th class="px-4 py-3">Start</th>
+                <th class="px-4 py-3">End</th>
+                <th class="px-4 py-3">Day</th>
+                <th class="px-4 py-3 text-right">Actions</th>
+              </tr>
+            </thead>
+
+            <tbody class="divide-y divide-slate-100">
+              @for (task of tasks; track task.id) {
+                <tr class="transition hover:bg-slate-50">
+                  <td class="px-4 py-3 font-semibold text-slate-900">
+                    {{ task.title }}
+                  </td>
+
+                  <td class="px-4 py-3 text-slate-700">
+                    {{ task.country }}
+                  </td>
+
+                  <td class="px-4 py-3 text-slate-700">
+                    {{ task.city }}
+                  </td>
+
+                  <td class="px-4 py-3 text-slate-700">
+                    {{ task.cost }}
+                  </td>
+
+                  <td class="px-4 py-3 text-slate-700">
+                    {{ task.date }}
+                  </td>
+
+                  <td class="px-4 py-3 text-slate-700">
+                    {{ task.hour }}
+                  </td>
+
+                  <td class="px-4 py-3 text-slate-700">
+                    {{ task.start }}
+                  </td>
+
+                  <td class="px-4 py-3 text-slate-700">
+                    {{ task.end }}
+                  </td>
+
+                  <td class="px-4 py-3">
+                    <span class="rounded-full bg-blue-50 px-3 py-1 text-xs font-semibold text-blue-700">
+                      {{ task.day }}
+                    </span>
+                  </td>
+
+                  <td class="px-4 py-3">
+                    <div class="flex justify-end gap-2">
+                      <button
+                        type="button"
+                        (click)="update(task)"
+                        class="rounded-lg bg-emerald-600 px-3 py-2 text-xs font-semibold text-white shadow-sm transition hover:bg-emerald-700"
+                      >
+                        Update
+                      </button>
+
+                      <button
+                        type="button"
+                        (click)="delete(task.id!)"
+                        class="rounded-lg bg-red-600 px-3 py-2 text-xs font-semibold text-white shadow-sm transition hover:bg-red-700"
+                      >
+                        Delete
+                      </button>
+                    </div>
+                  </td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="overflow-hidden rounded-2xl bg-white shadow-lg ring-1 ring-slate-200">
+        <div class="flex items-center justify-between border-b border-slate-200 px-6 py-4">
+          <div>
+            <h2 class="text-xl font-bold text-slate-900">
+              Weekly calendar
+            </h2>
+
+            <p class="text-sm text-slate-500">
+              Boxes are positioned by day, start and end. Weather by city.
+            </p>
+          </div>
+        </div>
+
+        <div class="p-6">
+          <div class="overflow-x-auto rounded-xl border border-slate-200">
+            <div class="flex h-[720px] min-w-[1400px] bg-white">
+
+              <div class="w-20 shrink-0 border-r border-slate-200 bg-slate-50">
+                <div class="h-10 border-b border-slate-200"></div>
+
+                <div class="relative h-[680px]">
+                  <div class="absolute inset-0 flex flex-col justify-between">
+                    @for (hour of hours; track hour) {
+                      <div class="pl-3 text-xs font-medium text-slate-500">
+                        {{ hour }}
+                      </div>
+                    }
+                  </div>
+                </div>
               </div>
 
-              <div class="relative h-[688px]">
-
-                <div class="absolute inset-0 flex flex-col justify-between pointer-events-none">
-                  @for (hour of hours; track hour) {
-                    <div class="border-t border-gray-300 h-0"></div>
-                  }
-                </div>
-
-                @for (task of getTasksForDay(tasks, dayIndex); track task.id) {
+              <div class="flex flex-1">
+                @for (day of days; track day; let dayIndex = $index) {
                   <div
-                    class="absolute left-1 right-1 bg-red-500 text-white border border-red-700 rounded px-2 py-1 text-xs overflow-hidden z-10 cursor-pointer"
-                    [ngStyle]="getTaskStyle(task)"
-                    (click)="update(task)"
+                    class="relative flex-1 border-r border-slate-200 last:border-r-0"
+                    [class.bg-slate-50]="dayIndex % 2 === 1"
                   >
-                    <div class="font-semibold">
-                      {{ task.title }}
+                    <div class="flex h-10 items-center border-b border-slate-200 px-3 text-sm font-bold text-slate-700">
+                      {{ day }}
                     </div>
 
-                    <div>
-                      {{ task.start }} - {{ task.end }}
-                    </div>
+                    <div class="relative h-[680px]">
 
-                    <div>
-                      {{ task.city }}
+                      <div class="absolute inset-0 flex flex-col justify-between pointer-events-none">
+                        @for (hour of hours; track hour) {
+                          <div class="h-0 border-t border-slate-200"></div>
+                        }
+                      </div>
+
+                      @for (task of getTasksForDay(tasks, dayIndex); track task.id) {
+                        <div
+                          class="absolute left-1 right-1 z-10 cursor-pointer overflow-hidden rounded-xl border border-blue-700 bg-blue-600 px-3 py-2 text-xs text-white shadow-md transition hover:scale-[1.01] hover:bg-blue-700"
+                          [ngStyle]="getTaskStyle(task)"
+                          (click)="update(task)"
+                        >
+                          <div class="truncate text-sm font-bold">
+                            {{ task.title }}
+                          </div>
+
+                          <div class="mt-1 truncate text-xs text-blue-100">
+                            {{ task.start }} - {{ task.end }}
+                          </div>
+
+                          <div class="truncate text-xs text-blue-100">
+                            {{ task.city }}
+                          </div>
+
+                          @if (getWeatherForCity(task.city); as weather) {
+                            <div class="mt-2 flex items-center gap-2 rounded-lg bg-white/15 px-2 py-1">
+                              <img
+                                [src]="getWeatherIconUrl(weather.icon)"
+                                alt="weather"
+                                class="h-6 w-6 shrink-0"
+                              />
+
+                              <div class="min-w-0">
+                                <div class="truncate text-xs font-semibold text-white">
+                                  {{ weather.temperature }}°C
+                                </div>
+
+                                <div class="truncate text-[11px] text-blue-100">
+                                  {{ weather.text }}
+                                </div>
+                              </div>
+                            </div>
+                          } @else if (isWeatherLoading(task.city)) {
+                            <div class="mt-2 rounded-lg bg-white/15 px-2 py-1 text-[11px] text-blue-100">
+                              Loading weather...
+                            </div>
+                          } @else {
+                            <div class="mt-2 rounded-lg bg-white/15 px-2 py-1 text-[11px] text-blue-100">
+                              No weather data
+                            </div>
+                          }
+                        </div>
+                      }
+
                     </div>
                   </div>
                 }
-
               </div>
+
             </div>
-          }
+          </div>
         </div>
-      </div>
+      </section>
     }
+
   </div>
 </div>

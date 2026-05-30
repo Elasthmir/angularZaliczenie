@@ -1,39 +1,168 @@
-<form [formGroup]="form" (ngSubmit)="submit()">
-  <h4>{{ editingId ? 'Update Task' : 'New Task' }}</h4>
+<form
+  [formGroup]="form"
+  (ngSubmit)="submit()"
+  class="rounded-2xl border border-slate-200 bg-slate-50 p-6 shadow-sm"
+>
+  <div class="mb-6 flex items-center justify-between">
+    <div>
+      <h2 class="text-2xl font-bold text-slate-900">
+        {{ editingId ? 'Update Trip' : 'New Trip' }}
+      </h2>
 
-  <input class="form-control m-2" placeholder="title" formControlName="title" />
+      <p class="mt-1 text-sm text-slate-500">
+        Uzupelnij dane wycieczki i przypisz ja do kalendarza.
+      </p>
+    </div>
 
-  <div>
-    <label>country</label>
-    <input class="form-control m-2" formControlName="country" />
+    @if (editingId) {
+      <span class="rounded-full bg-amber-100 px-4 py-2 text-sm font-semibold text-amber-700">
+        Edit mode
+      </span>
+    }
   </div>
 
-  <div>
-    <label>city</label>
-    <input class="form-control m-2" formControlName="city" />
+  <div class="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
+
+    <div class="space-y-1">
+      <label class="text-sm font-semibold text-slate-700">
+        Title
+      </label>
+
+      <input
+        class="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm text-slate-900 shadow-sm outline-none transition placeholder:text-slate-400 focus:border-blue-500 focus:ring-4 focus:ring-blue-100"
+        placeholder="np. Wycieczka do Rzymu"
+        formControlName="title"
+        type="text"
+      />
+    </div>
+
+    <div class="space-y-1">
+      <label class="text-sm font-semibold text-slate-700">
+        Country
+      </label>
+
+      <input
+        class="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm text-slate-900 shadow-sm outline-none transition placeholder:text-slate-400 focus:border-blue-500 focus:ring-4 focus:ring-blue-100"
+        placeholder="np. Wlochy"
+        formControlName="country"
+        type="text"
+      />
+    </div>
+
+    <div class="space-y-1">
+      <label class="text-sm font-semibold text-slate-700">
+        City
+      </label>
+
+      <input
+        class="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm text-slate-900 shadow-sm outline-none transition placeholder:text-slate-400 focus:border-blue-500 focus:ring-4 focus:ring-blue-100"
+        placeholder="np. Rzym"
+        formControlName="city"
+        type="text"
+      />
+    </div>
+
+    <div class="space-y-1">
+      <label class="text-sm font-semibold text-slate-700">
+        Cost
+      </label>
+
+      <input
+        class="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm text-slate-900 shadow-sm outline-none transition placeholder:text-slate-400 focus:border-blue-500 focus:ring-4 focus:ring-blue-100"
+        placeholder="np. 1200"
+        formControlName="cost"
+        type="number"
+        step="0.01"
+        min="0"
+      />
+    </div>
+
+    <div class="space-y-1">
+      <label class="text-sm font-semibold text-slate-700">
+        Date
+      </label>
+
+      <input
+        class="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm text-slate-900 shadow-sm outline-none transition focus:border-blue-500 focus:ring-4 focus:ring-blue-100"
+        formControlName="date"
+        type="date"
+      />
+    </div>
+
+    <div class="space-y-1">
+      <label class="text-sm font-semibold text-slate-700">
+        Hour
+      </label>
+
+      <input
+        class="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm text-slate-900 shadow-sm outline-none transition focus:border-blue-500 focus:ring-4 focus:ring-blue-100"
+        formControlName="hour"
+        type="time"
+      />
+    </div>
+
+    <div class="space-y-1">
+      <label class="text-sm font-semibold text-slate-700">
+        Start
+      </label>
+
+      <input
+        class="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm text-slate-900 shadow-sm outline-none transition focus:border-blue-500 focus:ring-4 focus:ring-blue-100"
+        formControlName="start"
+        type="time"
+      />
+    </div>
+
+    <div class="space-y-1">
+      <label class="text-sm font-semibold text-slate-700">
+        End
+      </label>
+
+      <input
+        class="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm text-slate-900 shadow-sm outline-none transition focus:border-blue-500 focus:ring-4 focus:ring-blue-100"
+        formControlName="end"
+        type="time"
+      />
+    </div>
+
+    <div class="space-y-1">
+      <label class="text-sm font-semibold text-slate-700">
+        Day
+      </label>
+
+      <select
+        class="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm text-slate-900 shadow-sm outline-none transition focus:border-blue-500 focus:ring-4 focus:ring-blue-100"
+        formControlName="day"
+      >
+        <option [ngValue]="null">Choose day</option>
+        <option [ngValue]="0">Poniedzialek</option>
+        <option [ngValue]="1">Wtorek</option>
+        <option [ngValue]="2">Sroda</option>
+        <option [ngValue]="3">Czwartek</option>
+        <option [ngValue]="4">Piatek</option>
+        <option [ngValue]="5">Sobota</option>
+        <option [ngValue]="6">Niedziela</option>
+      </select>
+    </div>
+
   </div>
 
+  <div class="mt-8 flex flex-wrap gap-3">
+    <button
+      type="submit"
+      class="rounded-xl bg-blue-600 px-6 py-3 text-sm font-bold text-white shadow-md transition hover:bg-blue-700 focus:outline-none focus:ring-4 focus:ring-blue-200"
+    >
+      {{ editingId ? 'Update' : 'Add' }}
+    </button>
 
-  <div>
-    <label>cost</label>
-    <input class="form-control m-2" formControlName="cost" />
+    @if (editingId) {
+      <button
+        type="button"
+        class="rounded-xl border border-slate-300 bg-white px-6 py-3 text-sm font-bold text-slate-700 shadow-sm transition hover:bg-slate-100 focus:outline-none focus:ring-4 focus:ring-slate-200"
+        (click)="reset()"
+      >
+        Cancel
+      </button>
+    }
   </div>
-
-  <div>
-    <label>date</label>
-    <input class="form-control m-2" formControlName="date" />
-  </div>
-
-  <div>
-    <label>hour</label>
-    <input class="form-control m-2" formControlName="hour" />
-  </div>
-
-  <button type="submit" class="btn btn-primary m-2">
-    {{ editingId ? 'Update' : 'Add' }}
-  </button>
-
-  @if (editingId) {
-    <button type="button" class="btn btn-primary m-2" (click)="reset()">Cancel</button>
-  }
 </form>

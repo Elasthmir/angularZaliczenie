@@ -2,6 +2,7 @@ import { Component, EventEmitter, inject, Input, Output } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { TaskService } from '../../../MyServices/task-service';
 import { CommonModule } from '@angular/common';
+import { start } from 'repl';
 
 @Component({
   selector: 'app-task-form',
@@ -27,7 +28,10 @@ export class TaskForm {
     city: [''],
     cost: [''],
     date: [''],
-    hour: ['']
+    hour: [''],
+    start: [''],
+    end: [''],
+    day: ['']
   })
 
   ngOnChanges() {
@@ -40,7 +44,10 @@ export class TaskForm {
         city: this.task.city,
         cost: this.task.cost,
         date: this.task.date,
-        hour: this.task.hour
+        hour: this.task.hour,
+        start: this.task.start,
+        end: this.task.end,
+        day: this.task.day
       })
     }
   }
